@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valencia RP: normas y guía de rol</title>
+<meta name="claude:search" content="Web de la comunidad de Discord Valencia RP con las normas del servidor, sanciones y conceptos de roleplay como MG, PG, RK o DM. Tiene pestañas y buscador, con estética de azulejo azul y naranja.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f9fd;--card:#fff;--ink:#14233f;--blue:#17479e;--or:#e8780a;--line:#d5dfef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1730;--card:#152243;--ink:#e9eefb;--blue:#8db2ff;--or:#ff9d3b;--line:#2a3a63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1730;--card:#152243;--ink:#e9eefb;--blue:#8db2ff;--or:#ff9d3b;--line:#2a3a63;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
+header{padding:56px 16px 40px;border-bottom:3px solid var(--or);background:linear-gradient(150deg,#08112a,#173a7d);color:#fff}header .w{font-size:1.1rem}
+.w{max-width:760px;margin:auto}h1{font:700 clamp(2.8rem,12vw,4.8rem)/1 'Barlow Condensed',Impact,sans-serif;margin:0 0 10px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line);z-index:2}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}button,input{font:600 1rem Barlow,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+button{white-space:nowrap;cursor:pointer}.tabs button[aria-pressed=true]{border-bottom-color:var(--or);color:var(--blue)}input{width:100%;margin-top:8px;font-weight:400}
+main{padding:16px}details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 14px}
+summary{cursor:pointer;padding:13px 0;font:700 1.35rem 'Barlow Condensed',sans-serif;color:var(--blue)}li{margin:5px 0}ul{padding-left:20px}p{margin:0 0 12px}
+footer{text-align:center;padding:24px 16px;font-size:.9rem}
+</style></head><body>
+<header><div class="w"><h1>Valencia RP</h1>Normas del servidor y guía para rolear bien.</div></header>
+<nav><div class="w"><div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Buscar: tickets, spam, MG…" aria-label="Buscar"></div></nav>
+<main><div class="w" id="list"></div></main>
+<footer>Las normas son las del Discord. Los conceptos de rol son los habituales del RP: si el Staff indica otra cosa, manda el Staff.</footer>
+<script>
+const S={
+"Normas":[
+["🤝 01. Respeto entre usuarios","Mantener siempre el respeto hacia los demás miembros.","No se permiten insultos graves, amenazas, acoso ni discriminación|Prohibidos los comportamientos tóxicos y las provocaciones|No perseguir ni molestar reiteradamente a otros usuarios|Evitar conflictos innecesarios dentro de la comunidad|Respetar las opiniones de los demás"],
+["💬 02. Uso del Discord","Mantener el servidor organizado y utilizar correctamente sus canales.","Utilizar cada canal para su función correspondiente|Prohibido realizar spam o flood|No abusar de las menciones a miembros del Staff|No enviar mensajes sin sentido de forma repetitiva|No abusar de los comandos del servidor|Respetar las indicaciones específicas de cada canal"],
+["📢 03. Publicidad y promoción","La publicidad no autorizada está completamente prohibida.","Prohibida la publicidad de otros servidores sin autorización|No enviar invitaciones de otros servidores por mensajes privados|No promocionar redes sociales sin permiso del Staff|No utilizar el servidor para captar miembros para otras comunidades|Las alianzas deberán gestionarse mediante los canales correspondientes"],
+["🎙️ 04. Voz y comunicación","Mantener una comunicación respetuosa en todos los canales de voz.","No gritar ni molestar intencionadamente|No reproducir sonidos molestos|Respetar los turnos de palabra|Prohibido interrumpir constantemente las conversaciones|No utilizar Soundboards para molestar|Respetar las indicaciones del Staff"],
+["🔒 05. Información y privacidad","La privacidad de los usuarios debe respetarse en todo momento.","No compartir información personal de otros usuarios|No publicar conversaciones privadas sin autorización|No suplantar la identidad de otros miembros|No difundir enlaces sospechosos o fraudulentos|Prohibido intentar obtener contraseñas o datos privados|No compartir archivos potencialmente maliciosos"],
+["🎫 06. Tickets y denuncias","Los sistemas de soporte deben utilizarse de manera responsable.","Utilizar los tickets únicamente para asuntos justificados|Prohibido abrir tickets falsos o por bromas|Las denuncias deberán incluir pruebas siempre que sea posible|No abrir varios tickets por el mismo asunto|No molestar ni presionar al equipo de soporte|Mantener el respeto durante toda la atención"],
+["🛡️ 07. Staff y administración","El equipo administrativo es responsable de mantener el orden del servidor.","Respetar las decisiones administrativas|Prohibido hacerse pasar por miembros del Staff|No exigir rangos ni privilegios|Las quejas hacia el Staff deberán realizarse mediante un ticket|No abusar de los permisos administrativos"],
+["🚫 08. Contenido no permitido","Se prohíbe cualquier contenido que pueda perjudicar a la comunidad.","Prohibido compartir contenido sexual explícito|No publicar contenido violento o perturbador|Prohibidos los mensajes discriminatorios o de odio|No compartir virus, archivos maliciosos o enlaces fraudulentos|No publicar contenido ilegal|No utilizar imágenes o nombres destinados a acosar a otros usuarios"],
+["⚖️ 09. Sanciones","El incumplimiento de las normas podrá conllevar medidas disciplinarias.","Aviso: infracciones leves|Advertencia: incumplimientos más serios|Mute / Timeout: restricción temporal de comunicación|Kick: expulsión del servidor|Ban temporal: expulsión durante un periodo determinado|Ban permanente: expulsión definitiva"]],
+"Zonas seguras":[
+["🟢 Zonas seguras","Estas son las zonas seguras de Valencia RP.","👮 Policía|🔧 Tuning|📍 HARS|🏥 Hospital|⛓️ Cárcel|🚒 Bomberos"]],
+"Armas prohibidas":[
+["Armas prohibidas","Está prohibido usar lo siguiente.","Stop sticks|Francotirador a menos de 10 metros|Radar sin autorización de un admin|Bate de hierro"]],
+"Controles":[
+["Controles","Los controles solo se pueden hacer con autorización de un moderador.","Pide la autorización antes de montar el control|Sin autorización de un mod, no hay control"]],
+"Conceptos":[
+["IC y OOC","IC (In Character) es lo que vive tu personaje. OOC (Out Of Character) es lo que hablas como persona real.","No mezcles lo uno con lo otro"],
+["MG (Metagaming)","Usar en el rol información que tu personaje no conoce.","Ejemplo: saber dónde está alguien porque lo viste en un directo o en Discord"],
+["PG (Powergaming)","Forzar acciones irreales o no dejar respuesta al otro.","Ejemplo: recibir varios disparos y salir corriendo como si nada"],
+["DM (Deathmatch)","Atacar o matar sin motivo ni rol previo.",""],
+["VDM (Vehicle Deathmatch)","Usar un vehículo como arma sin una razón de rol.",""],
+["RK (Revenge Kill)","Vengarte de quien te mató usando lo que ya no deberías recordar.",""],
+["NLR (New Life Rule)","Al reaparecer tras morir, olvidas lo que provocó tu muerte.",""],
+["PK y CK","PK: tu personaje cae y pierde el recuerdo de esa situación. CK: muerte definitiva del personaje.",""],
+["FailRP","Cualquier acción que rompe el realismo del rol.",""],
+["Valorar la vida","Actúa como si tu personaje pudiera morir de verdad.","Si te apuntan con un arma, obedece o negocia"],
+["Combat log","Desconectarte para evitar una situación de rol.",""]],
+"Comandos":[
+["/me","Describe una acción de tu personaje.","/me saca la cartera y enseña el DNI"],
+["/do","Describe el entorno o el estado, o hace preguntas sobre él.","/do ¿Se vería algún tatuaje?|/do Tendría la ropa manchada"]]};
+let tab="Normas";
+const clean=t=>t.replace(/^[^\p{L}\d\/]+/u,"");
+const $=id=>document.getElementById(id),n=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function draw(){
+const q=n($("q").value.trim());
+const items=(q?Object.values(S).flat():S[tab]).filter(i=>n(i.join(" ")).includes(q));
+$("list").innerHTML=items.map(([t,d,l])=>`<details${q?" open":""}><summary>${clean(t)}</summary><p>${d}</p>${l?"<ul>"+l.split("|").map(x=>"<li>"+clean(x)+"</li>").join("")+"</ul>":""}</details>`).join("")||"<p>Sin resultados. Prueba con otra palabra.</p>";
+for(const b of $("tabs").children)b.setAttribute("aria-pressed",!q&&b.textContent===tab);
+}
+for(const k in S){const b=document.createElement("button");b.textContent=k;b.onclick=()=>{tab=k;$("q").value="";draw()};$("tabs").append(b)}
+$("q").oninput=draw;draw();
+</script></body></html>
